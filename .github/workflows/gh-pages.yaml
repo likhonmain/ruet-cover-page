@@ -22,13 +22,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Use Node.js 20
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 20
       - uses: oven-sh/setup-bun@v2
@@ -39,8 +42,9 @@ jobs:
       - name: Build
         run: bun run build
         env:
-          PUBLIC_THEME_KEY: ${{ vars.PUBLIC_THEME_KEY }}
-          PUBLIC_DEFAULT_THEME: ${{ vars.PUBLIC_DEFAULT_THEME }}
+          PUBLIC_BASE_PATH: /ruet-cover-page/
+          PUBLIC_THEME_KEY: ${{ vars.PUBLIC_THEME_KEY || 'theme' }}
+          PUBLIC_DEFAULT_THEME: ${{ vars.PUBLIC_DEFAULT_THEME || 'auto' }}
           PUBLIC_API: ${{ vars.PUBLIC_API }}
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
 

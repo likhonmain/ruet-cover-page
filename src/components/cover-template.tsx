@@ -130,6 +130,7 @@ export function CoverTemplate() {
   const courseNo = useAtomValue(editorStore.courseNo);
   const courseTitle = useAtomValue(editorStore.courseTitle);
   const coverNo = useAtomValue(editorStore.coverNo);
+  const showCoverNo = useAtomValue(editorStore.showCoverNo);
   const coverTitle = useAtomValue(editorStore.coverTitle);
   const studentSection = useAtomValue(editorStore.studentSection);
   const studentID = useAtomValue(editorStore.studentID);
@@ -141,6 +142,9 @@ export function CoverTemplate() {
   const secondTeacherName = useAtomValue(editorStore.secondTeacherName);
   const secondTeacherDesignation = useAtomValue(
     editorStore.secondTeacherDesignation,
+  );
+  const secondTeacherDepartment = useAtomValue(
+    editorStore.secondTeacherDepartment,
   );
   const studentName = useAtomValue(editorStore.studentName);
   const manualSubmittedByText = useAtomValue(editorStore.manualSubmittedByText);
@@ -162,8 +166,13 @@ export function CoverTemplate() {
   const assessmentTable = useAtomValue(editorStore.assessmentTable);
 
   const teacherDept = secondTeacherName
-    ? deptShortForm.get(teacherDepartment as Department)
+    ? deptShortForm.get(teacherDepartment as Department) || teacherDepartment
     : teacherDepartment;
+
+  const secondTeacherDept = secondTeacherDepartment
+    ? deptShortForm.get(secondTeacherDepartment as Department) ||
+      secondTeacherDepartment
+    : teacherDept;
 
   const manualFontSize = manualSubmittedBy
     ? getBestFitFontSize({
@@ -244,8 +253,10 @@ export function CoverTemplate() {
         <View style={{ marginTop: 16 }}>
           <Text style={styles.text}>{secondTeacherName}</Text>
           <Text style={styles.text}>{secondTeacherDesignation}</Text>
-          {!!teacherDepartment && (
-            <Text style={styles.text}>{`Dept. of ${teacherDept}, RUET`}</Text>
+          {!!secondTeacherDept && (
+            <Text
+              style={styles.text}
+            >{`Dept. of ${secondTeacherDept}, RUET`}</Text>
           )}
         </View>
       )}
@@ -347,7 +358,8 @@ export function CoverTemplate() {
             </View>
           ) : (
             <>
-              {!!coverNo &&
+              {showCoverNo &&
+                !!coverNo &&
                 !isThesis &&
                 dataListItem(
                   `${type !== 'Lab Report' ? type : 'Experiment'} No.`,

@@ -17,11 +17,14 @@ export function getSystemTheme(
   return systemTheme;
 }
 
+export const THEME_KEY = import.meta.env.PUBLIC_THEME_KEY || 'theme';
+export const DEFAULT_THEME = (import.meta.env.PUBLIC_DEFAULT_THEME || 'auto') as
+  | Theme
+  | 'auto';
+
 export function getManualTheme(savedTheme?: string) {
   const themeName: string =
-    savedTheme ||
-    localStorage.getItem(import.meta.env.PUBLIC_THEME_KEY) ||
-    import.meta.env.PUBLIC_DEFAULT_THEME;
+    savedTheme || localStorage.getItem(THEME_KEY) || DEFAULT_THEME;
   if (
     (themes as unknown as { includes(x: string): x is Theme }).includes(
       themeName,

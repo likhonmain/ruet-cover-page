@@ -1,14 +1,16 @@
 import { atomWithStorage } from 'jotai/utils';
 import {
   applyTheme,
+  DEFAULT_THEME,
   getManualTheme,
   getSystemTheme,
+  THEME_KEY,
   type Theme,
 } from '@/lib/theme';
 
 export const themeAtom = atomWithStorage<Theme | 'auto'>(
-  import.meta.env.PUBLIC_THEME_KEY,
-  import.meta.env.PUBLIC_DEFAULT_THEME,
+  THEME_KEY,
+  DEFAULT_THEME,
   {
     getItem: (key, initialValue) => {
       const savedTheme = localStorage.getItem(key);

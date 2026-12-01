@@ -8,6 +8,11 @@ import editorStore, {
   courseTitleIDBStore,
   studentNameIDBStore,
 } from '@/store/editor';
+import {
+  type CoverPreset,
+  mergeImportedPresetsAtom,
+  presetsAtom,
+} from '@/store/presets';
 
 const settingsKeys = [
   'manualSubmittedBy',
@@ -25,6 +30,7 @@ async function exportStore() {
     ...Object.fromEntries(
       settingsKeys.map((k) => [k, defaultStore.get(editorStore[k])]),
     ),
+    presets: defaultStore.get(presetsAtom),
     studentNameIDBStore: await idbKeyVal.entries(studentNameIDBStore),
     courseTitleIDBStore: await idbKeyVal.entries(courseTitleIDBStore),
   };
@@ -39,12 +45,16 @@ async function importStore() {
   const file = await fileOpen({ extensions: ['.json'] });
   const text = await file.text();
   const data = parse(text) as Record<string, boolean> & {
-    studentNameIDBStore: [string, string][];
-    courseTitleIDBStore: [string, string][];
+    presets?: CoverPreset[];
+    studentNameIDBStore?: [string, string][];
+    courseTitleIDBStore?: [string, string][];
   };
   settingsKeys.forEach((k) => {
     if (k in data) defaultStore.set(editorStore[k], data[k]);
   });
+  if (Array.isArray(data.presets)) {
+    defaultStore.set(mergeImportedPresetsAtom, data.presets);
+  }
   if (data.studentNameIDBStore) {
     await idbKeyVal.setMany(data.studentNameIDBStore, studentNameIDBStore);
   }
@@ -57,7 +67,10 @@ export function ImportExport() {
   return (
     <>
       <h3>Import/Export</h3>
-      <p>Import/export your settings, student name and course title history.</p>
+      <p>
+        Import/export your settings, saved presets, student name and course
+        title history.
+      </p>
       <div className="flex gap-2">
         <Button type="button" onClick={importStore}>
           Import

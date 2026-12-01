@@ -93,6 +93,7 @@ const studentDepartment = atomWithStorage<Department | ''>(
 );
 
 export const types = ['Lab Report', 'Assignment', 'Report', 'Thesis'] as const;
+export type CoverType = (typeof types)[number];
 
 export const designations = [
   'Lecturer',
@@ -120,6 +121,7 @@ function booleanItem(key: string, initialValue: boolean) {
   });
 }
 const coverNo = stringItem('cover-no', '1');
+const showCoverNo = booleanItem('show-cover-no', true);
 export const studentNameIDBStore = idbKeyVal.createStore(
   'student-name',
   'student-name',
@@ -199,7 +201,7 @@ const courseNo = atom(
 
 export const teachersIDBStore = idbKeyVal.createStore('teachers', 'teachers');
 
-export default {
+const editorStore = {
   editorTab: stringItem('editor-tab', 'student'),
   studentDepartment,
   studentName,
@@ -210,6 +212,7 @@ export default {
   courseTitle,
   type,
   coverNo,
+  showCoverNo,
   coverTitle: stringItem('cover-title', ''),
   teacherName: stringItem('teacher-name', ''),
   teacherDesignation: stringItem('teacher-designation', ''),
@@ -235,3 +238,65 @@ export default {
   datesBellowTitle: booleanItem('datesBellowTitle', false),
   assessmentTable: booleanItem('assessmentTable', false),
 };
+
+export interface PresetFields {
+  studentName: string;
+  studentID: string;
+  studentSection: string;
+  studentDepartment: Department | '';
+  studentGroup: string;
+  manualSubmittedBy: boolean;
+  manualSubmittedByText: string;
+  courseNo: string;
+  courseTitle: string;
+  type: CoverType;
+  teacherName: string;
+  teacherDesignation: string;
+  teacherDepartment: string;
+  secondTeacherName: string;
+  secondTeacherDesignation: string;
+  secondTeacherDepartment: string;
+}
+
+export const currentPresetDataAtom = atom<PresetFields>((get) => ({
+  studentName: get(editorStore.studentName),
+  studentID: get(editorStore.studentID),
+  studentSection: get(editorStore.studentSection),
+  studentDepartment: get(editorStore.studentDepartment),
+  studentGroup: get(editorStore.studentGroup),
+  manualSubmittedBy: get(editorStore.manualSubmittedBy),
+  manualSubmittedByText: get(editorStore.manualSubmittedByText),
+  courseNo: get(editorStore.courseNo),
+  courseTitle: get(editorStore.courseTitle),
+  type: get(editorStore.type),
+  teacherName: get(editorStore.teacherName),
+  teacherDesignation: get(editorStore.teacherDesignation),
+  teacherDepartment: get(editorStore.teacherDepartment),
+  secondTeacherName: get(editorStore.secondTeacherName),
+  secondTeacherDesignation: get(editorStore.secondTeacherDesignation),
+  secondTeacherDepartment: get(editorStore.secondTeacherDepartment),
+}));
+
+export const applyPresetDataAtom = atom(
+  null,
+  (_get, set, data: PresetFields) => {
+    set(_studentIDAtom, data.studentID);
+    set(_studentNameAtom, data.studentName);
+    set(editorStore.studentSection, data.studentSection);
+    set(editorStore.studentDepartment, data.studentDepartment);
+    set(editorStore.studentGroup, data.studentGroup);
+    set(editorStore.manualSubmittedBy, data.manualSubmittedBy);
+    set(editorStore.manualSubmittedByText, data.manualSubmittedByText);
+    set(_courseNoAtom, data.courseNo);
+    set(_courseTitleAtom, data.courseTitle);
+    set(editorStore.type, data.type);
+    set(editorStore.teacherName, data.teacherName);
+    set(editorStore.teacherDesignation, data.teacherDesignation);
+    set(editorStore.teacherDepartment, data.teacherDepartment);
+    set(editorStore.secondTeacherName, data.secondTeacherName);
+    set(editorStore.secondTeacherDesignation, data.secondTeacherDesignation);
+    set(editorStore.secondTeacherDepartment, data.secondTeacherDepartment);
+  },
+);
+
+export default editorStore;

@@ -21,7 +21,7 @@ export class SimpleStorage<T extends string> implements SyncStorage<T> {
     window.addEventListener('storage', (e) => {
       if (e.storageArea === localStorage && e.key === key) {
         const newValue = e.newValue;
-        callback((newValue as T) || initialValue);
+        callback((newValue as T) ?? initialValue);
       }
     });
     return () => {};

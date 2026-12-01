@@ -1,4 +1,5 @@
 import {
+  BookmarkIcon,
   EyeOpenIcon,
   GitHubLogoIcon,
   InfoCircledIcon,
@@ -44,6 +45,11 @@ export function About() {
                   'See your cover page as you fill it in.',
                 ],
                 [
+                  BookmarkIcon,
+                  'Saved Presets',
+                  'Save course, teacher, and student presets in your browser for one-click reuse all semester.',
+                ],
+                [
                   MixerVerticalIcon,
                   'Customizable',
                   'Tweak settings to get preferred style.',
@@ -68,30 +74,59 @@ export function About() {
             ))}
           </ul>
           <h2>Developers</h2>
-          <h3>Maintainer</h3>
+          <h3>Fork Maintainer</h3>
           <p>
-            <a href="https://www.nabilsnigdho.dev" target="blank">
+            <a
+              href="https://github.com/likhonmain"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Tanvir Ahamed Likhon, Dept. of EEE, RUET
+            </a>
+          </p>
+          <h3>Original Maintainer</h3>
+          <p>
+            <a
+              href="https://www.nabilsnigdho.dev"
+              target="_blank"
+              rel="noreferrer"
+            >
               S. Mahmud Nabil, 20 Series, Dept. of MSE, RUET
             </a>
           </p>
           <h3>Top contributors</h3>
           <ul className="pl-0">
             <li>
-              <a href="https://github.com/mdasadur5027" target="blank">
+              <a
+                href="https://github.com/mdasadur5027"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Md. Asadur Rahman, 21 Series, Dept. of CE, RUET
               </a>
             </li>
           </ul>
           <h2>Source code</h2>
           <p>
-            This frontend of this project is open sourced and licensed under the
+            The frontend of this project is open sourced and licensed under the
             MIT license, meaning it's free to use, share, and adapt. The source
-            code is available in this{' '}
+            code for this fork is available in this{' '}
             <a
-              href="https://github.com/ruet-cover-page/ruet-cover-page.github.io/"
+              href="https://github.com/likhonmain/ruet-cover-page"
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-1 underline"
             >
-              <GitHubLogoIcon className="inline" /> github repository
+              <GitHubLogoIcon className="inline" /> GitHub repository
+            </a>
+            , forked from{' '}
+            <a
+              href="https://github.com/ruet-cover-page/ruet-cover-page.github.io/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              ruet-cover-page
             </a>
             .
           </p>

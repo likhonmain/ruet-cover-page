@@ -41,15 +41,19 @@ export function TopbarRight() {
   const courseNo = useAtomValue(atoms.courseNo);
   const studentID = useAtomValue(atoms.studentID);
   const coverNo = useAtomValue(atoms.coverNo);
+  const showCoverNo = useAtomValue(atoms.showCoverNo);
+  const type = useAtomValue(atoms.type);
   const filename = useMemo(() => {
     const parts = [
       'Cover',
       courseNo,
       studentID,
-      coverNo.padStart(2, '0'),
+      showCoverNo && type !== 'Thesis' && coverNo
+        ? coverNo.padStart(2, '0')
+        : '',
     ].filter(Boolean);
     return parts.join('-');
-  }, [courseNo, studentID, coverNo]);
+  }, [courseNo, studentID, coverNo, showCoverNo, type]);
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 bg-secondary p-2">

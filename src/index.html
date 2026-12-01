@@ -7,7 +7,7 @@
         themes = ["light", "dark"];
         el = document.documentElement;
         theme =
-          localStorage.getItem("<%= import.meta.env.PUBLIC_THEME_KEY %>") ||
+          localStorage.getItem("<%= import.meta.env.PUBLIC_THEME_KEY || 'theme' %>") ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light");
@@ -21,16 +21,17 @@
         //
       }
     </script>
-    <script
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="<%= import.meta.env.PUBLIC_UMAMI_WEBSITE_ID %>"
-    ></script>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1220593650780710"
-      crossorigin="anonymous"
-    ></script>
+    <script>
+      (() => {
+        var umamiId = "<%= import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '' %>";
+        if (!umamiId) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://cloud.umami.is/script.js";
+        s.setAttribute("data-website-id", umamiId);
+        document.head.appendChild(s);
+      })();
+    </script>
   </head>
   <body>
     <div

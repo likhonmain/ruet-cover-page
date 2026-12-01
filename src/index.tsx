@@ -25,7 +25,7 @@ if (
 ) {
   const { Workbox } = await import('workbox-window');
 
-  const wb = new Workbox('/sw.js');
+  const wb = new Workbox(`${import.meta.env.ASSET_PREFIX}/sw.js`);
 
   wb.addEventListener('installed', (event) => {
     if (!event.isUpdate) {

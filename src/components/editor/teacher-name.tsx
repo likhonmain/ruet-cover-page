@@ -70,6 +70,10 @@ export function TeacherName({
           const teachers = await idbKeyVal.get('teachers', teachersIDBStore);
           if (Array.isArray(teachers)) return teachers;
         }
+        if (!process.env.PUBLIC_API) {
+          const cached = await idbKeyVal.get('teachers', teachersIDBStore);
+          return Array.isArray(cached) ? cached : [];
+        }
         const res = await fetch(`${process.env.PUBLIC_API}/teachers`);
         const data = await res.json();
         const teachers = (
